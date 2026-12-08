@@ -1,5 +1,32 @@
-> **Ovia Inc fork** — We maintain this fork of [unreallabsai/unreal-agent](https://github.com/unreallabsai/unreal-agent), an async-first agent harness written in Go. We evaluate harness designs — scheduling, tool use, failure handling — against the agent systems we deploy. Upstream credit: Unreal Labs AI. License: MIT (see LICENSE). The upstream project is documented below.
+# Unreal Agent, on the OVIA shelf
 
+> **Ovia Inc fork.** This repository is a fork of [unreallabsai/unreal-agent](https://github.com/unreallabsai/unreal-agent), kept by Ovia Inc Studio Lab. Upstream credit: Unreal Labs AI and the upstream contributors. Licence: MIT (see LICENSE in this repository). This repository holds no image assets of its own, so this header carries no picture rather than an invented one.
+
+## What this is, and why we hold it
+
+Unreal Agent is an async-first agent harness written in Go. A coordinator persists accepted inputs, runs model turns, resolves tool translators through a registry and dispatches committed operations to an operation manager built for durable, asynchronous execution. Sessions are append-only persisted histories that can be forked, an inbox deduplicates inputs by caller supplied identifiers, and a context builder assembles model input in memory while recording anything omitted, truncated or compacted.
+
+On our shelves Unreal Agent is a core seat in the agent harnesses group. Harness shape decides whether agent work survives crashes, retries and long tasks, and this design treats those questions as first class mechanics rather than as wrappers around a model call.
+
+## Story
+
+The upstream project opened on September 21, 2026, from Unreal Labs AI, with the library, executables and benchmark runners laid out from the start. We forked the project on September 24, 2026, at the September 2026 snapshot, for the collection to study a harness where durability is the design centre. What we evaluate: scheduling and operation durability under failure, session forking and recovery, the translator discipline that keeps tool validation synchronous and free of input and output side effects, the context builder record of omitted material, and benchmark behaviour against the other harness seats in the collection. The fit runs across our work in AI agents, where this is a direct harness candidate; context engineering, where assembly and omission records are core mechanics; BI and data work, where long running operations need durable state; and virtual production, where render and pipeline tasks run asynchronously by nature.
+
+### OVIA en français
+
+OVIA est un studio et un laboratoire qui conçoit, construit et exploite des technologies pour tous, dans tous les domaines: des systèmes qui répondent, apprennent, créent, immergent, sécurisent et durent, le tout géré de bout en bout. Unreal Agent occupe, sur nos étagères, un siège central du groupe des harnais d'agents: un harnais asynchrone en Go, avec sessions persistantes qui se ramifient, opérations durables et un constructeur de contexte qui consigne ce qui est omis. Nous évaluons la planification, la reprise après panne, la discipline des traducteurs d'outils et le comportement en banc d'essai. Licence: MIT; tout le crédit revient à Unreal Labs AI et aux contributeurs amont.
+
+### OVIA en español
+
+OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquier persona, en cualquier ámbito: sistemas que responden, aprenden, crean, sumergen, aseguran y duran, todo gestionado de principio a fin. Unreal Agent ocupa, en nuestros estantes, un asiento central del grupo de arneses de agentes: un arnés asíncrono en Go, con sesiones persistentes que se ramifican, operaciones duraderas y un constructor de contexto que registra lo omitido. Evaluamos la planificación, la recuperación tras fallos, la disciplina de los traductores de herramientas y el comportamiento en bancos de pruebas. Licencia: MIT; todo el crédito es de Unreal Labs AI y de los colaboradores originales.
+
+## OVIA modifications and sync
+
+Our modifications are limited to this README header and repository metadata unless stated otherwise. The code is unchanged from the fork point. Sync status at this pass, December 7, 2026: diverged, ahead 1 documentation commit, behind 54 upstream commits. No sync was applied in this pass; a reviewed sync is the recommendation. Upstream ships no translated README editions of its own.
+
+Related in the collection: orca-ovia-inc carries the parallel fleet seat beside this harness, and the decision model forks in the collection supply the typed decision layer a harness like this one can call.
+
+---
 # Unreal Agent
 
 An async-first agent harness from Unreal Labs.
